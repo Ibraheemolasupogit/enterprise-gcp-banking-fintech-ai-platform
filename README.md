@@ -131,7 +131,8 @@ tests/            Pytest suite
   - Production controls such as VPC Service Controls, CMEK, organisation policies and group-based ownership are absent. The pilot dataset's owner is a single named user account.
 - **Production approval pending.** The decision record covers offline development and the synthetic pilot only.
 - **Legacy samples and governance records.** The inherited `outputs/sample/` metrics are affected by target-derived features and are kept only as legacy demonstrations. The governance audit records are simulations.
-- **Open evidence items:** actual billing and the token-minting audit-log mapping are carried forward ([M9D G7 decisions](docs/upgrade/m9d_closure.md#g7-decisions-approved-2026-11-18)).
+- **Open evidence items:** the token-minting audit-log mapping is carried forward ([M9D G7 decisions](docs/upgrade/m9d_closure.md#g7-decisions-approved-2026-11-18)).
+- **Reported charges:** the operator reported £0.00 in the Billing Console for 1 November to 12 December 2026 ([review](docs/upgrade/m9d_closure.md#billing-console-review-2026-12-12), not independently verified). This does not mean the pilot is permanently free.
 - **Cloud resources and cost:**
   - **What remains deployed:** one versioned bucket (about 1.1 MB of synthetic objects) and one BigQuery dataset with eight deletion-protected tables (4,250 input, 11,914 mart and 4,000 score rows). The service accounts are dormant, with no open access window.
   - **No spending cap:** the £5 monthly budget **only sends alerts at 50/80/100%**. Nothing stops charges automatically.

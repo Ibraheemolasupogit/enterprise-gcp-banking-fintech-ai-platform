@@ -102,11 +102,29 @@ The operator uploaded all five to OneDrive and confirmed each downloaded copy wa
 
 These are BigQuery job statistics, not an invoice. The £5 budget only alerts.
 
+### Billing Console review (2026-12-12)
+
+Added after G7. The operator reviewed the Google Cloud Billing report and supplied these findings from Console screenshots. **They are operator-reported and not independently verified by the assistant:** the screenshots were not available to it locally, and this repository holds no screenshot or billing export.
+
+| Field | Reported value |
+| --- | --- |
+| Review date | 2026-12-12 |
+| Reporting period | 2026-11-01 to 2026-12-12 |
+| Project | `ebank-pilot-dev-261031-k7m4` |
+| Cost | £0.00 |
+| Savings | £0.00 |
+| Service breakdown | No results displayed |
+| Source | Google Cloud Billing Console screenshots held by the operator |
+
+- **Charges and job statistics are different measures.** The bytes billed above, and in the [M8 closure](m8_closure.md#billing), are what BigQuery recorded per job. The £0.00 is the cost the billing report showed for the project. The report as recorded does not say why they differ, for example by free-tier treatment.
+- **Scope.** The period starts on 2026-11-01, so it does not cover 2026-10-31, when [M6I](m6i_validation.md) activated APIs; that record reports no storage, query or deployed pilot resource. Charges posted after the review are not covered.
+- **Not a statement of future cost.** The pilot's bucket, dataset and tables remain deployed until Gate D, and nothing here shows they will stay free. There is still no spending cap.
+
 ## Evidence gaps and carried-forward items
 
 | # | Item | Origin | Status after M9D | Needed to close |
 | --- | --- | --- | --- | --- |
-| 1 | Actual charges (Billing Console or export) | M8 gap 1 | **Carried forward** (owner: Ibraheem Adeleke). M9D adds 30 MiB of job statistics only | Review month-to-date spend after the 24–48 h billing delay, and record it |
+| 1 | Actual charges (Billing Console or export) | M8 gap 1 | **Closed** 2026-12-12 on operator-reported evidence ([Billing Console review](#billing-console-review-2026-12-12)). Carried forward at G7 | None for this item. Review spend again at Gate D |
 | 2 | Audit mapping (`GenerateAccessToken` in Logs Explorer) | M7D §6.6, M8 gap 2 | **Carried forward** (owner: Ibraheem Adeleke), now covering the M9D windows too: provisioner G1/G1′/G1″, runner G4 | Record the Logs Explorer result per window |
 | 3 | Backup ledger has no `verified` events (serials 58/60 and 75/78/80/82, pilot-dev 24) | M8 gap 3 | **Downloads passed** a byte-for-byte comparison with the originals (operator, Terminal.app). **`verify-download` ledger entries remain absent** | Optional: run `state_backup.py verify-download` to record it |
 | 4 | Bucket and dataset policy read-back | M7D §6.9, M8 gap 4 | **Partly addressed.** The G2″ plan refresh (15:06:11Z) read the live bucket IAM policy, dataset IAM policy, bucket and dataset. All four plan no change, with no drift, and the checker confirmed each policy is exactly the approved binding (bucket: runner `objects` only; dataset: approved owner + runner `metadata`). This is Terraform-refresh evidence under the provisioner, taken before the runner window; it is not an independent operator capture. Scoring cannot change IAM, and R3 covers the tables. **Accepted at G7 as supporting evidence, not as an independent read-back** | An independent read-only operator capture is still not on record |
